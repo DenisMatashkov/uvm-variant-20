@@ -1,0 +1,52 @@
+[
+  {"op": "load", "value": 61, "target": 2},
+
+  {"op": "load", "value": 1, "target": 1},
+  {"op": "load", "value": 50, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+  {"op": "div", "dividend": 1, "divisor": 2},
+  {"op": "load", "value": 57, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+
+  {"op": "load", "value": 30, "target": 1},
+  {"op": "load", "value": 51, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+  {"op": "div", "dividend": 1, "divisor": 2},
+  {"op": "load", "value": 58, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+
+  {"op": "load", "value": 60, "target": 1},
+  {"op": "load", "value": 52, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+  {"op": "div", "dividend": 1, "divisor": 2},
+  {"op": "load", "value": 59, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+
+  {"op": "load", "value": 62, "target": 1},
+  {"op": "load", "value": 53, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+  {"op": "div", "dividend": 1, "divisor": 2},
+  {"op": "load", "value": 60, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+
+  {"op": "load", "value": 123, "target": 1},
+  {"op": "load", "value": 54, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+  {"op": "div", "dividend": 1, "divisor": 2},
+  {"op": "load", "value": 61, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+
+  {"op": "load", "value": 367, "target": 1},
+  {"op": "load", "value": 55, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+  {"op": "div", "dividend": 1, "divisor": 2},
+  {"op": "load", "value": 62, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+
+  {"op": "load", "value": 511, "target": 1},
+  {"op": "load", "value": 56, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1},
+  {"op": "div", "dividend": 1, "divisor": 2},
+  {"op": "load", "value": 63, "target": 0},
+  {"op": "write", "address_register": 0, "source": 1}
+]
