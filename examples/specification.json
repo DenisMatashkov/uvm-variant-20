@@ -1,0 +1,6 @@
+[
+  {"op": "load", "value": 506, "target": 110},
+  {"op": "read", "target": 3, "address": 957},
+  {"op": "write", "address_register": 36, "source": 122},
+  {"op": "div", "dividend": 68, "divisor": 94}
+]
