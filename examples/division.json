@@ -1,0 +1,7 @@
+[
+  {"op": "load", "value": 7, "target": 0},
+  {"op": "load", "value": 2, "target": 1},
+  {"op": "div", "dividend": 0, "divisor": 1},
+  {"op": "load", "value": 40, "target": 2},
+  {"op": "write", "address_register": 2, "source": 0}
+]

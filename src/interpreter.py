@@ -1,7 +1,8 @@
-"""Интерпретатор базовых команд УВМ варианта 20."""
+"""Интерпретатор команд УВМ варианта 20."""
 
 import argparse
 import json
+from math import isfinite
 from pathlib import Path
 
 from src.assemble_binary import COMMAND_SIZE, OPCODE_BITS, SPECS_BY_OPCODE
@@ -38,8 +39,8 @@ class VirtualMachine:
     def __init__(self, program: bytes) -> None:
         """Сохраняет программу и инициализирует состояние машины."""
         self.program = program
-        self.registers = [INITIAL_VALUE] * REGISTER_COUNT
-        self.data: dict[int, int] = {}
+        self.registers: list[int | float] = [INITIAL_VALUE] * REGISTER_COUNT
+        self.data: dict[int, int | float] = {}
 
     def run(self) -> None:
         """Последовательно читает, декодирует и выполняет команды."""
@@ -61,10 +62,32 @@ class VirtualMachine:
         elif opcode == INSTRUCTIONS["read"].opcode:
             self.registers[b] = self.data.get(c, INITIAL_VALUE)
         elif opcode == INSTRUCTIONS["write"].opcode:
-            address = self.registers[b]
-            self.data[address] = self.registers[c]
+            self.write_memory(self.registers[b], self.registers[c])
+        elif opcode == INSTRUCTIONS["div"].opcode:
+            self.divide(b, c)
         else:
-            raise ValueError(f"Выполнение команды {opcode} не реализовано.")
+            raise ValueError(f"Неизвестный код команды: {opcode}.")
+
+    def divide(self, dividend: int, divisor: int) -> None:
+        """Делит значения регистров и сохраняет результат в первом."""
+        denominator = self.registers[divisor]
+        if not denominator:
+            raise ValueError("Деление на ноль.")
+
+        quotient = self.registers[dividend] / denominator
+        if not isfinite(quotient):
+            raise ValueError("Результат деления вне допустимого диапазона.")
+
+        self.registers[dividend] = quotient
+
+    def write_memory(self, address: int | float, value: int | float) -> None:
+        """Записывает значение в ячейку по целочисленному адресу."""
+        if (
+            not MIN_OPERAND <= address <= MAX_ADDRESS
+            or int(address) != address
+        ):
+            raise ValueError(f"Недопустимый адрес памяти: {address}.")
+        self.data[int(address)] = value
 
     def write_dump(self, path: Path, start: int, end: int) -> None:
         """Записывает указанный диапазон памяти в JSON."""
