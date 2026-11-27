@@ -99,28 +99,37 @@ def translate_program(program: object) -> list[dict[str, int]]:
     return instructions
 
 
-def main() -> None:
-    """Разбирает параметры запуска и печатает поля в тестовом режиме."""
-    parser = argparse.ArgumentParser(
-        description="Этап 1. Перевод JSON-программы в поля команд УВМ."
-    )
+def create_parser(
+    description: str, test_help: str
+) -> argparse.ArgumentParser:
+    """Создаёт общие параметры запуска ассемблера."""
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument(
         "--source", type=Path, required=True, help="Путь к JSON-программе."
     )
     parser.add_argument(
-        "--output",
-        type=Path,
-        required=True,
-        help="Путь к двоичному результату для этапа 2.",
+        "--output", type=Path, required=True, help="Путь к двоичному файлу."
     )
-    parser.add_argument(
-        "--test", action="store_true", help="Показать поля A, B и C."
+    parser.add_argument("--test", action="store_true", help=test_help)
+    return parser
+
+
+def read_program(source: Path) -> list[dict[str, int]]:
+    """Читает JSON-файл и переводит команды в поля A, B и C."""
+    program = json.loads(source.read_text(encoding="utf-8-sig"))
+    return translate_program(program)
+
+
+def main() -> None:
+    """Выводит поля команд в тестовом режиме первого этапа."""
+    parser = create_parser(
+        "Этап 1. Перевод JSON-программы в поля команд УВМ.",
+        "Показать поля A, B и C.",
     )
     args = parser.parse_args()
 
     try:
-        source_text = args.source.read_text(encoding="utf-8-sig")
-        instructions = translate_program(json.loads(source_text))
+        instructions = read_program(args.source)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
